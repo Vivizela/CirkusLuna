@@ -1,0 +1,40 @@
+﻿@page
+@model CirkusLuna.UserInterface.Pages.BlogPageAdminModel
+@{
+}
+<form method="post" asp-page-handler="CreateBlog">
+    <div class="form-group">
+        <label>Titel</label>
+        <input asp-for="Title" class="form-control" placeholder="Indtast titel" />
+    </div>
+    <div class="form-group">
+        <label>Indhold</label>
+        <textarea asp-for="Content" class="form-control" placeholder="Indtast indhold"></textarea>
+    </div>
+    <button class="btn btn-primary">
+        Opret Blog
+    </button>
+</form>
+<br>
+<br>
+<br>
+@foreach (Logic.Blog blog in Model.Blogs)
+{
+    <div class="card p-3 mb-3">
+        <h2>@blog.Title</h2>
+        <p>@blog.Content</p>
+        <small>@blog.Author</small>
+        <form method="post"
+              asp-page-handler="DeleteBlog">
+            <input type="hidden"
+                   name="title"
+                   value="@blog.Title" />
+            <button class="btn btn-danger">
+                Slet
+            </button>
+        </form>
+        <br>
+        <br>
+        <br>
+    </div>
+}

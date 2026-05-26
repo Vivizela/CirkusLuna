@@ -1,0 +1,10 @@
+﻿@page
+@model CirkusLuna.UserInterface.Pages.IndexModel
+@{
+    ViewData["Title"] = "Home page";
+}
+
+<div class="d-flex gap-3 justify-content-center">
+    <form method="post" asp-page-handler="User"><button class="btn btn-primary">User</button></form>
+<form method="post" asp-page-handler="Admin"><button class="btn btn-info">Admin</button></form>
+</div>
