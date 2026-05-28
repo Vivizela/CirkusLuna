@@ -1,7 +1,6 @@
 ﻿@page
 @model CirkusLuna.UserInterface.Pages.BlogPageAdminModel
-@{
-}
+@using CirkusLuna.Logic;
 <form method="post" asp-page-handler="CreateBlog">
     <div class="form-group">
         <label>Titel</label>
@@ -18,7 +17,7 @@
 <br>
 <br>
 <br>
-@foreach (Logic.Blog blog in Model.Blogs)
+@foreach (Blog blog in Model.Blogs)
 {
     <div class="card p-3 mb-3">
         <h2>@blog.Title</h2>

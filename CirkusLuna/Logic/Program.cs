@@ -2,7 +2,9 @@ namespace CirkusLuna.Logic
 {
     public class Program
     {
-        public static Logic.User LoggedInUser { get; set; } = null;
+
+        // This is a static property to store the currently logged-in user. It can be accessed from anywhere in the application.
+        public static User LoggedInUser { get; set; } = null;
         public static void Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);

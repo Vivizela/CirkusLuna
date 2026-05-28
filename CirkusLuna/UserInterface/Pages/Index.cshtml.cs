@@ -1,51 +1,38 @@
+using CirkusLuna.Data;
 using CirkusLuna.Logic;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using System.Security.Cryptography.X509Certificates;
-
 namespace CirkusLuna.UserInterface.Pages
 {
     public class IndexModel : PageModel
     {
-        private bool _usersPopulated = false;
+        private bool usersPopulated = false;
         public void OnGet()
         {
-            if (_usersPopulated == false)
+            if (usersPopulated == false)
             {
                 PopulateUsers();
             }
         }
+
+        // This method populates the user repository with two users, one regular user and one admin user.
+        // It is called in the OnGet method to ensure that the users are only populated once when the page is first accessed.
         public void PopulateUsers()
         {
-            Data.RepositoryUsers.AddUser("John Johnson", "john@johnsnon.com", "123456", false);
-            Data.RepositoryUsers.AddUser("John Adminson", "john@adminson.com", "123456", true);
-            _usersPopulated = true;
+            RepositoryUsers.AddUser("John Johnson", "john@johnsnon.com", "123456", false);
+            RepositoryUsers.AddUser("John Adminson", "john@adminson.com", "123456", true);
+            usersPopulated = true;
         }
+
         public void OnPostUser()
         {
-            Logic.Program.LoggedInUser = Data.RepositoryUsers.GetUser("john@johnsnon.com");
-            if (Program.LoggedInUser.IsAdmin == true)
-            {
-                Console.WriteLine("Admin");
-            }
-            else
-            {
-                Console.WriteLine("Not Admin");
-            }
+            Program.LoggedInUser = RepositoryUsers.GetUser("john@johnsnon.com");
         }
+
 
         public void OnPostAdmin()
         {
-            Logic.Program.LoggedInUser = Data.RepositoryUsers.GetUser("john@adminson.com");
-            if (Program.LoggedInUser.IsAdmin == true)
-            {
-                Console.WriteLine("Admin");
-            }
-            else
-            {
-                Console.WriteLine("Not Admin");
-            }
-
+            Program.LoggedInUser = RepositoryUsers.GetUser("john@adminson.com");
         }
     }
 }

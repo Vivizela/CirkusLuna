@@ -1,4 +1,112 @@
 ﻿@page
 @model CirkusLuna.UserInterface.Pages.TicketPageAdminModel
-@{
-}
+@using CirkusLuna.Logic;
+
+<h2>Tilføj forestilling</h2>
+<form method="post">
+    <input asp-for="EditId" type="hidden" />
+    <div>
+        <label>Titel</label>
+        <input asp-for="Title" class="form-control" placeholder="Indtast titel" />
+    </div>
+    <div>
+        <label>By</label>
+        <input asp-for="City" class="form-control" placeholder="Indtast by" />
+    </div>
+    <div>
+        <label>Dato</label>
+        <input asp-for="PerformanceDate" type="date" />
+    </div>
+    <div>
+        <label>Voksen billet Pris DKK</label>
+        <input asp-for="AdultTicketPrice" type="number" step="0.01" />
+    </div>
+    <div>
+        <label>Børne billet Pris DKK</label>
+        <input asp-for="ChildTicketPrice" type="number" step="0.01" />
+    </div>
+    <div>
+        <label>VIP billet Pris DKK</label>
+        <input asp-for="VipTicketPrice" type="number" step="0.01" />
+    </div>
+        <label>Beskrivelse</label>
+        <textarea asp-for="Description" class="form-control" placeholder="Indtast beskrivelse"></textarea>
+        <div>
+            <label>Kunstnere</label>
+            @foreach (Artist artist in Model.Artists)
+            {
+                <div>
+                    <input type="checkbox" name="SelectedArtists" value="@artist.StageName" /> @artist.StageName
+                </div>
+            }
+        </div>
+    @if (Model.EditId > 0)
+    {
+        <button asp-page-handler="Save" type="submit">
+            Gem ændringer
+        </button>
+    }
+    else
+    {
+        <button asp-page-handler="Save" type="submit">
+            Tilføj forestilling
+        </button>
+    }
+</form>
+<br>
+<br>
+<br>
+<h1>Forestillinger</h1>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Titel</th>
+            <th>By</th>
+            <th>Dato</th>
+            <th>Ledige pladser</th>
+            <th>VIP pladser</th>
+            <th>Kunstnere</th>
+            <th>Voksen</th>
+            <th>Børn</th>
+            <th>VIP</th>
+            <th>Handlinger</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (Performance performance in Model.Performances)
+        {
+            <tr>
+                <td>@performance.Title</td>
+                <td>@performance.City</td>
+                <td>@performance.PerformanceDate.ToShortDateString()</td>
+                <td>@(performance.RegularSeatCapacity - performance.ReservedRegularSeats)</td>
+                <td>@(performance.VipSeatCapacity - performance.ReservedVipSeats)</td>
+                <td>
+                    @foreach (Artist artist in performance.Artists)
+                    {
+                        <div>
+                            @artist.StageName
+                        </div>
+                    }
+                </td>
+                <td>@performance.AdultTicketPrice kr.</td>
+                <td>@performance.ChildTicketPrice kr.</td>
+                <td>@performance.VipTicketPrice kr.</td>
+                <td>
+                    <form method="post">
+                        <input type="hidden" name="id" value="@performance.Id" />
+                        <button asp-page-handler="Edit" type="submit">
+                            Rediger
+                        </button>
+                    </form>
+                    <form method="post">
+                        <input type="hidden" name="id" value="@performance.Id" />
+                        <button asp-page-handler="Delete" type="submit">
+                            Slet
+                        </button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

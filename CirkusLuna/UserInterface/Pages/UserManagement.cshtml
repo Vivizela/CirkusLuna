@@ -1,29 +1,24 @@
 ﻿@page
 @model CirkusLuna.UserInterface.Pages.UserManagementModel
-@{
-}
+@using CirkusLuna.Logic;
 <h3 class="">Opret bruger</h3>
 <form method="post" asp-page-handler="CreateUser">
     <div class="form-group">
         <label>Navn</label>
         <input asp-for="Name" class="form-control" placeholder="Indtast navn" />
     </div>
-
     <div class="form-group">
         <label>Email</label>
         <input asp-for="Email" type="email" class="form-control" placeholder="Indtast email" />
     </div>
-
     <div class="form-group">
         <label>Password</label>
         <input asp-for="Password" type="password" class="form-control" placeholder="Indtast password" />
     </div>
-
     <div class="form-check">
         <input asp-for="IsAdmin" class="form-check-input" />
         <label class="form-check-label">Admin</label>
     </div>
-
     <button type="submit" class="btn btn-primary">
         Opret bruger
     </button>
@@ -40,11 +35,10 @@
             <th>Admin</th>
         </tr>
     </thead>
-
     <tbody>
         @if (Model.Users != null)
         {
-            @foreach (Logic.User user in Model.Users)
+            @foreach (User user in Model.Users)
             {
                 if (user.IsAdmin == true)
                 {
@@ -64,7 +58,6 @@
                 }
             }
         }
-
     </tbody>
 </table>
 <br>
@@ -79,11 +72,10 @@
             <th>Admin</th>
         </tr>
     </thead>
-
     <tbody>
         @if (Model.Users != null)
         {
-            @foreach (Logic.User user in Model.Users)
+            @foreach (User user in Model.Users)
             {
                 if (user.IsAdmin == false)
                 {
@@ -113,17 +105,14 @@
         <label>Navn</label>
         <input asp-for="ArtistName" class="form-control" placeholder="Indtast navn" />
     </div>
-
     <div class="form-group">
         <label>Kunstnernavn</label>
         <input asp-for="StageName" class="form-control" placeholder="Indtast kunstnernavn" />
     </div>
-
     <div class="form-group">
         <label>Job</label>
         <input asp-for="Job" class="form-control" placeholder="Indtast job" />
     </div>
-
     <button type="submit" class="btn btn-primary">
         Opret artist
     </button>
@@ -143,7 +132,7 @@
     <tbody>
         @if (Model.Artists != null)
         {
-            @foreach (Logic.Artist artist in Model.Artists)
+            @foreach (Artist artist in Model.Artists)
             {
                 <tr>
                     <td>@artist.ArtistName</td>

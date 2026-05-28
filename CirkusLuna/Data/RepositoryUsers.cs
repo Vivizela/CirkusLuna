@@ -1,27 +1,29 @@
-﻿using Microsoft.AspNetCore.SignalR;
-
+﻿using CirkusLuna.Logic;
 namespace CirkusLuna.Data
 {
     public static class RepositoryUsers
     {
-        private static List<Logic.User> users = new List<Logic.User>();
+        private static List<User> users = new List<User>();
 
+        /// <summary>
+        /// Adds a new user to the repository, as long as the email is not already in use. Returns true if the user was added successfully, false otherwise.
+        /// </summary>
         public static bool AddUser(string name, string email, string password, bool isAdmin)
         {
-            foreach (Logic.User user in users)
+            foreach (User user in users)
             {
                 if (user.Email == email)
                 {
                     return false;
                 }
             }
-            users.Add(new Logic.User(name, email, password, isAdmin));
+            users.Add(new User(name, email, password, isAdmin));
             return true;
         }
 
-        public static Logic.User GetUser(string email)
+        public static User GetUser(string email)
         {
-            foreach (Logic.User user in users)
+            foreach (User user in users)
             {
                 if (user.Email == email)
                 {
@@ -33,7 +35,7 @@ namespace CirkusLuna.Data
 
         public static bool DeleteUser(string email)
         {
-            foreach (Logic.User user in users)
+            foreach (User user in users)
             {
                 if (user.Email == email)
                 {
@@ -44,7 +46,7 @@ namespace CirkusLuna.Data
             return false;
         }
 
-        public static List<Logic.User> GetAllUsers()
+        public static List<User> GetAllUsers()
         {
             return users;
         }

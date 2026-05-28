@@ -1,5 +1,6 @@
 ﻿<!DOCTYPE html>
 <html lang="en">
+@using CirkusLuna.Logic;
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -12,11 +13,9 @@
 <body class="site-background d-flex flex-column min-vh-100">
     <header>
         <nav class="navbar navbar-expand-sm navbar-light box-shadow mb-3 custom-navbar" style="background-color: #4F6FAF;">
-
             <div class="container d-flex align-items-center justify-content-center gap-5">
-
                 <!-- Left side -->
-                @if (Logic.Program.LoggedInUser?.IsAdmin == true)
+                @if (Program.LoggedInUser?.IsAdmin == true)
                 {
                     <div class="navbar-nav">
                         <a class="nav-link text-white" asp-area="" asp-page="/TicketPageAdmin">Administrer Billetter</a>
@@ -28,12 +27,10 @@
                         <a class="nav-link text-white text-white" asp-area="" asp-page="/TicketPage">Køb Billetter</a>
                     </div>
                 }
-
                 <!-- Middle -->
                 <a class="navbar-brand mx-3" asp-area="" asp-page="/Index"><img src="images/LunaBrand.png" class="navbar-logo" width="139" height="82" alt="Logo"></a>
-
                 <!-- Right Side -->
-                @if (Logic.Program.LoggedInUser?.IsAdmin == true)
+                @if (Program.LoggedInUser?.IsAdmin == true)
                 {
                     <div class="navbar-nav">
                         <a class="nav-link text-white" asp-area="" asp-page="/BlogPageAdmin">Administrer Blog</a>
@@ -46,13 +43,12 @@
                     </div>
                 }
             </div>
-            @if (Logic.Program.LoggedInUser?.IsAdmin == true)
+            @if (Program.LoggedInUser?.IsAdmin == true)
             {
                 <div class="navbar-nav">
                     <a asp-page="/UserManagement"class="btn btn-outline-light">Brugerstyring</a>
                 </div>
             }
-
         </nav>
     </header>
     <main class="flex-grow-1">
@@ -60,17 +56,14 @@
             @RenderBody()
         </div>
     </main>
-
     <footer class="footer text-white mt-auto" style="background-color: #4F6FAF;">
         <div class="container">
             &copy; 2026 - CirkusLuna - <a class="text-white" asp-page="/Privatlivspolitik"> Privatlivspolitik</a>
         </div>
     </footer>
-
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
-
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

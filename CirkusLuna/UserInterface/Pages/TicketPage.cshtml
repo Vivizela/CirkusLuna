@@ -1,4 +1,106 @@
 ﻿@page
 @model CirkusLuna.UserInterface.Pages.TicketPageModel
-@{
+@using CirkusLuna.Logic
+
+<h1>Forestillinger</h1>
+@if (Model.Message != null)
+{
+    @if (Model.IsError)
+    {
+        <div style="color:red; font-size:30px; font-weight:bold;">
+            @Model.Message
+        </div>
+    }
+    else
+    {
+        <div style="color:green; font-size:30px; font-weight:bold;">
+            @Model.Message
+        </div>
+    }
+}
+<form method="get">
+    <div>
+        <label>Søg efter by</label> <input asp-for="SearchCity" placeholder="Indtast by" />
+    </div>
+    <div>
+        <label>Søg efter dato</label> <input asp-for="SearchDate" type="date" />
+    </div>
+    <button type="submit">
+        Søg
+    </button>
+</form>
+<form method="get">
+    <select asp-for="SortBy">
+        <option value="">Standard</option>
+        <option value="date">Sorter efter dato</option>
+        <option value="city">Sorter efter by</option>
+    </select>
+    <button type="submit">Sorter</button>
+</form>
+@foreach (Performance performance in Model.Performances)
+{
+    <div class="border p-3 mb-4">
+        <h3>@performance.Title</h3>
+        <p>
+            <strong>By:</strong> @performance.City
+        </p>
+        <p>
+            <strong>Dato:</strong>
+            @performance.PerformanceDate.ToShortDateString()
+        </p>
+        <p>
+            <strong>Beskrivelse:</strong>
+            @performance.Description
+        </p>
+        <p>
+            <strong>Ledige pladser:</strong>
+            @(performance.RegularSeatCapacity - performance.ReservedRegularSeats)
+        </p>
+        <p>
+            <strong>Ledige VIP pladser:</strong>
+            @(performance.VipSeatCapacity - performance.ReservedVipSeats)
+        </p>
+        <p>
+            <strong>Voksen billet:</strong>
+            @performance.AdultTicketPrice kr.
+        </p>
+        <p>
+            <strong>Børne billet:</strong>
+            @performance.ChildTicketPrice kr.
+        </p>
+        <p>
+            <strong>VIP billet:</strong>
+            @performance.VipTicketPrice kr.
+        </p>
+        <div>
+            <strong>Kunstnere:</strong>
+
+            @foreach (Artist artist in performance.Artists)
+            {
+                <div>
+                    @artist.StageName
+                </div>
+            }
+        </div>
+        <br>
+        <form method="post">
+            <input type="hidden" asp-for="PerformanceId" value="@performance.Id" />
+            <div>
+                <label>Navn</label> <input asp-for="CustomerName" class="form-control" placeholder="Indtast navn" />
+            </div>
+            <div>
+                <label>Email</label> <input asp-for="Email" class="form-control" placeholder="Indtast email" />
+            </div>
+            <div>
+                <label>Voksen billetter</label> <input asp-for="AdultTickets" type="number" min="0" />
+            </div>
+            <div>
+                <label>Børne billetter</label> <input asp-for="ChildTickets" type="number" min="0" />
+            </div>
+            <div>
+                <label>VIP billetter</label> <input asp-for="VipTickets" type="number" min="0" />
+            </div>
+            <button asp-page-handler="OrderTicket" type="submit">Bestil billet</button>
+        </form>
+    </div>
 }
