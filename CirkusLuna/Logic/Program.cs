@@ -7,6 +7,21 @@ namespace CirkusLuna.Logic
         public static User LoggedInUser { get; set; } = null;
         public static void Main(string[] args)
         {
+            NewClass newClass = new NewClass("Biggo");
+            newClass.NewMethod();
+
+            Animal george = new Giraffe();
+            george.Eat();
+
+            DictionaryClass dictionary = new DictionaryClass();
+            dictionary.DictionaryAdd("11111111", "John", "Johnson");
+            dictionary.DictionaryAdd("22222222", "John", "Jensen");
+            dictionary.DictionaryAdd("33333333", "Jane", "Jensen");
+            dictionary.DictionaryAdd("44444444", "Stinna", "Stinson");
+            dictionary.FindPerson();
+            dictionary.FilterFirstName();
+
+
             var builder = WebApplication.CreateBuilder(args);
 
             // Add services to the container.
@@ -33,6 +48,8 @@ namespace CirkusLuna.Logic
             app.MapRazorPages();
 
             app.Run();
+
+
 
         }
 
